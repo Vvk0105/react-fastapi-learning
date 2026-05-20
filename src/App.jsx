@@ -1,12 +1,49 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
+import axios from 'axios';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [todos, setTodos] = useState([]);
+  const [title, setTitle] = useState("");
+
+
+  async function getTodos() {
+    const res = await axios.get("http://localhost:8000/todos");
+    setTodos(res.data);
+  }
+
+  async function addTodo() {
+    if (!title) return;
+
+    await axios.post("http://localhost:8000/todos", {title: title});
+    setTitle("");
+    getTodos();
+  }
+
+  async function deleteTodo(id) {
+    await axios.delete(`http://localhost:8000/todo/${id}`);
+    getTodos();
+  }
+
+  useEffect(() => {
+    getTodos();
+  },[]);
 
   return (
     <>
-     <h1>Hlo React</h1>
+    <div>
+      <h1>Todo App</h1>
+      <input type="text" onChange={(e) => setTitle(e.target.value)} />
+      <button onClick={addTodo}>Add Todo</button>
+    </div>
+    <div>
+      {todos.map((todo)=>(
+        <div key={todo.id}>
+          <p>{todo.title}</p>
+          <button onClick={() => deleteTodo(todo.id)}>Delete</button>
+        </div>
+      ))}
+    </div>
     </>
   )
 }
