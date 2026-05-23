@@ -21,7 +21,7 @@ function App() {
   }
 
   async function deleteTodo(id) {
-    await axios.delete(`http://localhost:8000/todo/${id}`);
+    await axios.delete(`http://localhost:8000/todos/${id}`);
     getTodos();
   }
 
@@ -33,11 +33,11 @@ function App() {
     <>
     <div>
       <h1>Todo App</h1>
-      <input type="text" onChange={(e) => setTitle(e.target.value)} />
+      <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} />
       <button onClick={addTodo}>Add Todo</button>
     </div>
     <div>
-      {todos.map((todo)=>(
+      {todos.length === 0 ? <p>No todos</p> : todos.map((todo)=>(
         <div key={todo.id}>
           <p>{todo.title}</p>
           <button onClick={() => deleteTodo(todo.id)}>Delete</button>
