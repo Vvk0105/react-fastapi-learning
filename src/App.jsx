@@ -93,6 +93,16 @@ function App() {
     }
   }
 
+  async function makeAsComplet(id) {
+    try {
+      await axios.patch(`http://localhost:8000/todos/${id}/complete`)
+      alert('todo completed')
+      getTodos();
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   async function logout() {
     localStorage.removeItem("token")
 
@@ -130,7 +140,7 @@ function App() {
         <div key={todo.id}>
           <p>{todo.title}</p>
           <p>Completed: {todo.completed ? 'yes' : 'no'}</p>
-          <button onClick={}>Completed</button>
+          <button onClick={() => makeAsComplet(todo.id)}>Completed</button>
           <button onClick={() => deleteTodo(todo.id)}>Delete</button>
         </div>
       ))}
